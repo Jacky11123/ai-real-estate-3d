@@ -21,6 +21,22 @@ export function setupUI(property, deps) {
     featUl.appendChild(li);
   });
 
+  const btnTogglePanel = document.getElementById('btn-toggle-panel');
+  const btnClosePanel = document.getElementById('btn-close-panel');
+  const isMobileViewport = () => window.innerWidth <= 820;
+
+  function setPanelOpen(open) {
+    sidePanel.classList.toggle('open', open);
+    if (btnTogglePanel) {
+      btnTogglePanel.classList.toggle('active', open);
+      btnTogglePanel.textContent = open ? '收合面板' : '控制面板';
+    }
+  }
+
+  function autoCollapseOnMobile() {
+    if (isMobileViewport()) setPanelOpen(false);
+  }
+
   // Populate Floor Buttons
   const floorBox = document.getElementById('floor-buttons');
   property.floors.forEach((fl, idx) => {
@@ -32,6 +48,7 @@ export function setupUI(property, deps) {
       floorBox.querySelectorAll('.btn').forEach((b) => b.classList.remove('active'));
       btn.classList.add('active');
       if (deps.floorMgr) deps.floorMgr.applyFloorPreset(fl);
+      autoCollapseOnMobile();
     });
     floorBox.appendChild(btn);
   });
@@ -42,6 +59,7 @@ export function setupUI(property, deps) {
       document.querySelectorAll('[data-mode]').forEach((b) => b.classList.remove('active'));
       btn.classList.add('active');
       if (deps.floorMgr) deps.floorMgr.setDisplayMode(btn.dataset.mode, property.model.defaultCamera);
+      autoCollapseOnMobile();
     });
   });
 
@@ -82,7 +100,7 @@ export function setupUI(property, deps) {
   const btnTourStart = document.getElementById('btn-tour-start');
   const btnTourPause = document.getElementById('btn-tour-pause');
   const btnTourStop = document.getElementById('btn-tour-stop');
-  btnTourStart.addEventListener('click', () => deps.tourMgr && deps.tourMgr.start());
+  btnTourStart.addEventListener('click', () => { deps.tourMgr && deps.tourMgr.start(); autoCollapseOnMobile(); });
   btnTourPause.addEventListener('click', () => deps.tourMgr && deps.tourMgr.togglePause());
   btnTourStop.addEventListener('click', () => deps.tourMgr && deps.tourMgr.stop());
 
@@ -92,12 +110,21 @@ export function setupUI(property, deps) {
       document.querySelectorAll('[data-time]').forEach((b) => b.classList.remove('active'));
       btn.classList.add('active');
       if (deps.lightingMgr) deps.lightingMgr.setTimeOfDay(btn.dataset.time);
+      autoCollapseOnMobile();
     });
   });
 
-  // Mobile panel drawer toggle
-  document.getElementById('btn-toggle-panel').addEventListener('click', () => {
-    sidePanel.classList.toggle('open');
+  // Mobile panel drawer toggle & close
+  btnTogglePanel.addEventListener('click', () => {
+    setPanelOpen(!sidePanel.classList.contains('open'));
+  });
+  if (btnClosePanel) {
+    btnClosePanel.addEventListener('click', () => setPanelOpen(false));
+  }
+  document.getElementById('viewport-3d').addEventListener('pointerdown', () => {
+    if (isMobileViewport() && sidePanel.classList.contains('open')) {
+      setPanelOpen(false);
+    }
   });
 
   // Hotspot Info Drawer
