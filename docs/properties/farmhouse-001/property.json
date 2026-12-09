@@ -1,0 +1,169 @@
+{
+  "propertyId": "farmhouse-001",
+  "title": "日式庭園休閒農舍",
+  "subtitle": "3D 空間視覺化展示｜AI 房仲互動賞屋模板",
+  "summary": "深長方正基地搭配前院寬闊車道與日式庭園涼亭，主建築採退縮設計，含一樓木作客廳與後方鐵皮增建大空間及下沉式泡澡池。",
+  "agency": {
+    "name": "示範房仲視覺團隊（模板預留欄位）",
+    "logo": "",
+    "contactName": "",
+    "contactPhone": "",
+    "note": "本公開展示模板不提供實際交易、付款或正式仲介銷售功能"
+  },
+  "model": {
+    "glbUrl": "./properties/farmhouse-001/models/farmhouse.glb",
+    "defaultCamera": {
+      "position": [15, 13, 24],
+      "target": [0, 3, -2]
+    }
+  },
+  "features": [
+    { "label": "建築類型", "value": "日式庭園休閒農舍", "status": "confirmed" },
+    { "label": "影片提及地坪", "value": "約 370.26 坪（影片字幕，未經權狀複丈）", "status": "estimated" },
+    { "label": "影片提及建坪", "value": "約 102.3 坪（影片字幕，未經權狀複丈）", "status": "estimated" },
+    { "label": "基地輪廓", "value": "深長方正矩形（地籍圖比例確認）", "status": "confirmed" },
+    { "label": "一樓格局", "value": "木作客廳、兩房、三衛、餐廳廚房、鐵皮增建與泡澡池", "status": "confirmed" },
+    { "label": "二樓格局", "value": "起居室、弧形陽台、四房兩衛（隔間為推估）", "status": "estimated" },
+    { "label": "三樓空間", "value": "大面寬露天露台（細節為推估）", "status": "estimated" }
+  ],
+  "floors": [
+    {
+      "id": "all",
+      "label": "全棟建築",
+      "camera": { "position": [16, 14, 24], "target": [0, 3, -1] },
+      "show": ["SITE", "GARDEN", "FLOOR_01", "FLOOR_02", "FLOOR_03", "ROOF", "ANNEX", "BATH_POOL"],
+      "hide": []
+    },
+    {
+      "id": "floor01",
+      "label": "一樓空間",
+      "camera": { "position": [12, 11, 14], "target": [0, 2, -6] },
+      "show": ["SITE", "GARDEN", "FLOOR_01", "ANNEX", "BATH_POOL"],
+      "hide": ["FLOOR_02", "FLOOR_03", "ROOF", "ANNEX_ROOF"]
+    },
+    {
+      "id": "floor02",
+      "label": "二樓空間",
+      "camera": { "position": [11, 12, 11], "target": [0, 5, -5] },
+      "show": ["SITE", "GARDEN", "FLOOR_01", "FLOOR_02", "ANNEX", "BATH_POOL"],
+      "hide": ["FLOOR_03", "ROOF"]
+    },
+    {
+      "id": "floor03",
+      "label": "三樓露台",
+      "camera": { "position": [11, 15, 10], "target": [0, 7.5, -5] },
+      "show": ["SITE", "GARDEN", "FLOOR_01", "FLOOR_02", "FLOOR_03", "ROOF", "ANNEX", "BATH_POOL"],
+      "hide": []
+    },
+    {
+      "id": "garden",
+      "label": "戶外庭院",
+      "camera": { "position": [-12, 9, 18], "target": [-2, 1.5, 8] },
+      "show": ["SITE", "GARDEN", "FLOOR_01", "FLOOR_02", "FLOOR_03", "ROOF", "ANNEX", "BATH_POOL"],
+      "hide": []
+    },
+    {
+      "id": "annex",
+      "label": "鐵皮增建",
+      "camera": { "position": [10, 8, -16], "target": [1, 2, -16] },
+      "show": ["SITE", "FLOOR_01", "ANNEX", "BATH_POOL"],
+      "hide": ["FLOOR_02", "FLOOR_03", "ROOF", "ANNEX_ROOF"]
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "hs-gate",
+      "title": "大門入口與文化石柱",
+      "position": [0, 2.2, 20.6],
+      "camera": { "position": [6, 4.2, 26], "target": [0, 1.8, 20.6] },
+      "status": "confirmed",
+      "description": "文化石大門柱搭配黑色雙開雕花鑄鐵大門，柱頂設有球形照明燈。",
+      "image": "./properties/farmhouse-001/images/clean/A01-exterior.jpg"
+    },
+    {
+      "id": "hs-pergola",
+      "title": "日式庭園與木作涼亭",
+      "position": [-4.6, 2.0, 7.5],
+      "camera": { "position": [-10, 4.0, 14], "target": [-4.6, 1.2, 7.5] },
+      "status": "confirmed",
+      "description": "木格柵涼亭下方鋪設圓形鵝卵石平台，配置圓形石桌與五張石凳，旁有三頭歐式庭園燈。",
+      "image": "./properties/farmhouse-001/images/clean/A08-night.jpg"
+    },
+    {
+      "id": "hs-living-1f",
+      "title": "一樓木作客廳",
+      "position": [3.2, 2.0, -4.5],
+      "camera": { "position": [7.5, 5.5, -1.0], "target": [3.2, 1.5, -4.5] },
+      "status": "confirmed",
+      "description": "全室原木企口板牆面與波浪間接照明天花板，搭配實木地板、黑皮沙發與大面格子玻璃門。",
+      "image": "./properties/farmhouse-001/images/rooms/room-living-1f.jpg"
+    },
+    {
+      "id": "hs-kitchen-1f",
+      "title": "一樓餐廳與廚房",
+      "position": [4.2, 2.0, -9.0],
+      "camera": { "position": [8.5, 6.5, -7.0], "target": [4.2, 1.4, -9.0] },
+      "status": "confirmed",
+      "description": "磨石子地坪搭配實木圓形餐桌與藍綠色一字型系統廚具，設有後門直通鐵皮增建區。",
+      "image": "./properties/farmhouse-001/images/rooms/room-kitchen-1f.jpg"
+    },
+    {
+      "id": "hs-living-2f",
+      "title": "二樓起居室與弧形陽台",
+      "position": [3.1, 5.2, -2.5],
+      "camera": { "position": [8.5, 7.8, 4.5], "target": [3.1, 4.8, -2.0] },
+      "status": "confirmed",
+      "description": "二樓寬敞起居室直通前側弧形寶瓶欄杆陽台，可俯瞰整個前院車道與庭園涼亭。",
+      "image": "./properties/farmhouse-001/images/rooms/room-living-2f.jpg"
+    },
+    {
+      "id": "hs-terrace-3f",
+      "title": "三樓大面寬露天露台",
+      "position": [-1.5, 7.8, -4.5],
+      "camera": { "position": [9, 13.5, 5], "target": [0, 7.5, -5] },
+      "status": "estimated",
+      "description": "三樓大面寬露天露台（影片字幕確認存在；露台護欄細節、屋突與水塔位置為合理推估）。",
+      "image": "./properties/farmhouse-001/images/clean/A06-terrace.jpg"
+    },
+    {
+      "id": "hs-annex",
+      "title": "後方鐵皮增建大空間",
+      "position": [-1.5, 2.4, -15.5],
+      "camera": { "position": [8, 7.5, -13], "target": [-1, 1.8, -16] },
+      "status": "confirmed",
+      "description": "鋼構斜屋頂大跨距開放空間，鋪設淺色方磚地坪，右側設大型不鏽鋼電動鐵捲門。",
+      "image": "./properties/farmhouse-001/images/clean/A03-cutaway.jpg"
+    },
+    {
+      "id": "hs-pool",
+      "title": "下沉式泡澡池",
+      "position": [4.2, 1.8, -18.2],
+      "camera": { "position": [0.5, 4.5, -13.5], "target": [4.2, 0.8, -18.2] },
+      "status": "confirmed",
+      "description": "位於增建區鐵捲門旁，以矮牆圍塑與階梯向下進入之白灰馬賽克下沉式泡澡池。",
+      "image": "./properties/farmhouse-001/images/rooms/room-pool.jpg"
+    }
+  ],
+  "tourStops": [
+    { "name": "大門入口", "position": [5.5, 3.8, 25.5], "target": [0, 1.8, 19.5], "duration": 3.0 },
+    { "name": "日式庭院", "position": [3.5, 4.0, 15.0], "target": [-3.5, 1.2, 9.0], "duration": 3.2 },
+    { "name": "休閒涼亭", "position": [-1.0, 3.2, 11.5], "target": [-4.6, 1.2, 7.5], "duration": 3.2 },
+    { "name": "主建築外觀", "position": [7.5, 4.8, 8.5], "target": [0.5, 3.5, -2.5], "duration": 3.5 },
+    { "name": "一樓客廳", "position": [8.0, 5.5, 1.0], "target": [3.2, 1.5, -4.5], "duration": 3.2, "hideNodes": ["FLOOR_02", "FLOOR_03", "ROOF"] },
+    { "name": "餐廳廚房", "position": [8.5, 6.2, -6.5], "target": [4.0, 1.4, -9.0], "duration": 3.2, "hideNodes": ["FLOOR_02", "FLOOR_03", "ROOF"] },
+    { "name": "二樓起居與陽台", "position": [8.0, 7.8, 3.5], "target": [2.8, 4.8, -2.5], "duration": 3.5, "hideNodes": ["FLOOR_03", "ROOF"] },
+    { "name": "三樓露台", "position": [9.5, 13.0, 4.5], "target": [0.0, 7.5, -5.5], "duration": 3.5 },
+    { "name": "鐵皮增建區", "position": [9.0, 7.0, -12.0], "target": [-1.0, 1.6, -16.0], "duration": 3.5, "hideNodes": ["FLOOR_02", "FLOOR_03", "ROOF", "ANNEX_ROOF"] },
+    { "name": "下沉式泡澡池", "position": [0.5, 4.8, -13.5], "target": [4.2, 0.8, -18.2], "duration": 3.5, "hideNodes": ["FLOOR_02", "FLOOR_03", "ROOF", "ANNEX_ROOF"] }
+  ],
+  "images": [
+    { "id": "A01", "title": "A01｜全棟建築擬真外觀圖", "clean": "./properties/farmhouse-001/images/clean/A01-exterior.jpg", "labeled": "./properties/farmhouse-001/images/labeled/A01-exterior.jpg" },
+    { "id": "A02", "title": "A02｜全區鳥瞰配置圖", "clean": "./properties/farmhouse-001/images/clean/A02-aerial.jpg", "labeled": "./properties/farmhouse-001/images/labeled/A02-aerial.jpg" },
+    { "id": "A03", "title": "A03｜3D 立體剖面配置圖", "clean": "./properties/farmhouse-001/images/clean/A03-cutaway.jpg", "labeled": "./properties/farmhouse-001/images/labeled/A03-cutaway.jpg" },
+    { "id": "A04", "title": "A04｜一樓俯視平面配置圖", "clean": "./properties/farmhouse-001/images/clean/A04-floor01.jpg", "labeled": "./properties/farmhouse-001/images/labeled/A04-floor01.jpg" },
+    { "id": "A05", "title": "A05｜二樓俯視平面配置圖", "clean": "./properties/farmhouse-001/images/clean/A05-floor02.jpg", "labeled": "./properties/farmhouse-001/images/labeled/A05-floor02.jpg" },
+    { "id": "A06", "title": "A06｜三樓露台配置圖", "clean": "./properties/farmhouse-001/images/clean/A06-terrace.jpg", "labeled": "./properties/farmhouse-001/images/labeled/A06-terrace.jpg" },
+    { "id": "A07", "title": "A07｜樓層分解爆炸圖", "clean": "./properties/farmhouse-001/images/clean/A07-exploded.jpg", "labeled": "./properties/farmhouse-001/images/labeled/A07-exploded.jpg" },
+    { "id": "A08", "title": "A08｜日式庭園夜間情境圖", "clean": "./properties/farmhouse-001/images/clean/A08-night.jpg", "labeled": "./properties/farmhouse-001/images/labeled/A08-night.jpg" }
+  ]
+}

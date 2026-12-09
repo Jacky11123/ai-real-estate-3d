@@ -1,0 +1,88 @@
+{
+  "project_name": "ai-real-estate-3d",
+  "property_id": "farmhouse-001",
+  "title": "日式庭園休閒農舍",
+  "units": "meters",
+  "notes": "所有未經正式建築圖或複丈確認之尺寸均為依現場照片、賞屋影片與地籍圖比例之合理推估。",
+  "site": {
+    "width": 16.0,
+    "depth": 44.0,
+    "y_min": -21.0,
+    "y_max": 23.0,
+    "ground_thickness": 0.25,
+    "status": "estimated",
+    "note": "地籍圖確認為深長方正矩形；影片字幕提及地坪約 370.26 坪，模型以 16m x 44m 呈現主要前院車道、庭園與退縮建築區。"
+  },
+  "gate": {
+    "y": -20.6,
+    "driveway_width": 5.4,
+    "pillar_size": 0.9,
+    "pillar_height": 2.45,
+    "gate_height": 2.05,
+    "status": "confirmed_shape_estimated_dims"
+  },
+  "perimeter_wall": {
+    "height": 1.65,
+    "thickness": 0.24,
+    "pillar_spacing": 4.0,
+    "status": "confirmed_shape_estimated_dims"
+  },
+  "pergola": {
+    "center_x": -4.6,
+    "center_y": -7.5,
+    "width": 3.8,
+    "depth": 3.4,
+    "height": 2.65,
+    "table_radius": 0.65,
+    "stool_count": 5,
+    "status": "confirmed_shape_estimated_dims"
+  },
+  "main_house": {
+    "x_min": -6.0,
+    "x_max": 6.0,
+    "y_min": 0.5,
+    "y_max": 11.5,
+    "base_z": 0.18,
+    "floor_1_height": 3.4,
+    "floor_2_height": 3.2,
+    "terrace_parapet_height": 1.05,
+    "stair_penthouse_height": 2.5,
+    "wall_thickness": 0.2,
+    "interior_wall_thickness": 0.14,
+    "arc_balcony": {
+      "center_x": 3.0,
+      "front_y": 0.5,
+      "radius": 2.4,
+      "projection": 1.35,
+      "status": "confirmed_shape_estimated_dims"
+    },
+    "status": "estimated"
+  },
+  "annex": {
+    "x_min": -6.4,
+    "x_max": 6.4,
+    "y_min": 11.5,
+    "y_max": 20.5,
+    "eave_height": 3.55,
+    "ridge_height": 4.65,
+    "rolling_door_width": 4.2,
+    "rolling_door_height": 2.8,
+    "status": "confirmed_position_estimated_dims"
+  },
+  "bath_pool": {
+    "x_min": 2.2,
+    "x_max": 6.0,
+    "y_min": 16.5,
+    "y_max": 20.1,
+    "pool_depth": 0.65,
+    "dwarf_wall_height": 1.05,
+    "status": "confirmed_position_estimated_dims"
+  },
+  "render": {
+    "width": 3840,
+    "height": 2160,
+    "samples_preview": 48,
+    "samples_final": 96,
+    "samples_interior": 64
+  }
+}

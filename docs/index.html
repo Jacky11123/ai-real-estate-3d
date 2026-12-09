@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5" />
+  <title>AI房仲3D互動賞屋展示模板｜日式庭園休閒農舍</title>
+  <link rel="stylesheet" href="./css/style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- Landing Screen (Dual Entry) -->
+  <section id="landing-overlay" class="landing-overlay">
+    <div class="landing-card">
+      <div class="landing-preview">
+        <img src="./properties/farmhouse-001/images/labeled/A01-exterior.jpg" alt="日式庭園休閒農舍 3D 模擬外觀" />
+        <span class="landing-badge">Blender + Three.js 雙成品同步架構</span>
+      </div>
+      <div class="landing-content">
+        <div>
+          <p class="landing-kicker">REUSABLE REAL ESTATE 3D TEMPLATE</p>
+          <h2 class="landing-title">AI房仲3D互動賞屋展示模板</h2>
+          <p class="landing-subtitle">日式庭園休閒農舍｜3D空間視覺化展示</p>
+        </div>
+        <p id="landing-desc" class="landing-desc">
+          載入中...
+        </p>
+        <div class="landing-actions">
+          <button id="btn-enter-3d" class="btn btn-primary" type="button">進入 3D 互動賞屋</button>
+          <button id="btn-enter-gallery" class="btn btn-secondary" type="button">觀看擬真立體配置圖</button>
+        </div>
+        <p style="font-size:11.5px;color:#6e675e;line-height:1.5;">
+          本系統為AI輔助3D空間模擬展示模板，非實際丈量、建築施工圖或正式不動產廣告。建物格局、尺寸、建材、設備及使用現況，以現場勘查及正式文件為準。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main 3D App -->
+  <div id="app-shell" class="app-shell hidden">
+    <header class="top-bar">
+      <div class="brand-pill">
+        <div>
+          <h1 id="prop-title">日式庭園休閒農舍</h1>
+          <span id="prop-subtitle">3D 空間視覺化展示</span>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="btn-open-gallery" class="btn" type="button">擬真配置圖</button>
+        <button id="btn-toggle-panel" class="btn mobile-toggle-btn" type="button">控制面板</button>
+        <button id="btn-share" class="btn" type="button">分享</button>
+        <button id="btn-fullscreen" class="btn" type="button">全螢幕</button>
+      </div>
+    </header>
+
+    <div id="viewport-3d"></div>
+    <div id="label-layer"></div>
+
+    <!-- Side Panel -->
+    <aside id="side-panel" class="side-panel">
+      <div class="panel-section">
+        <h3>樓層與區域切換</h3>
+        <div id="floor-buttons" class="btn-grid"></div>
+      </div>
+
+      <div class="panel-section">
+        <h3>建築展示模式</h3>
+        <div class="btn-grid">
+          <button class="btn active" data-mode="full" type="button">完整外觀</button>
+          <button class="btn" data-mode="cutaway" type="button">3D 立體剖面</button>
+          <button class="btn" data-mode="no-roof" type="button">隱藏屋頂</button>
+          <button class="btn" data-mode="no-ext" type="button">隱藏外牆</button>
+          <button class="btn" data-mode="exploded" type="button">樓層分解</button>
+          <button class="btn" data-mode="top" type="button">俯視平面</button>
+        </div>
+        <div style="margin-top:6px;" class="btn-grid">
+          <button id="btn-toggle-furniture" class="btn active" type="button">家具顯示：開</button>
+          <button id="btn-toggle-hotspots" class="btn active" type="button">空間標籤：開</button>
+        </div>
+      </div>
+
+      <div class="panel-section">
+        <h3>視角與自動賞屋導覽</h3>
+        <div class="btn-grid" style="margin-bottom:6px;">
+          <button id="btn-reset-cam" class="btn" type="button">重設視角</button>
+          <button id="btn-auto-rotate" class="btn" type="button">自動旋轉</button>
+        </div>
+        <div class="btn-grid">
+          <button id="btn-tour-start" class="btn" type="button">開始導覽</button>
+          <button id="btn-tour-pause" class="btn" type="button" disabled>暫停導覽</button>
+          <button id="btn-tour-stop" class="btn" type="button" disabled>結束導覽</button>
+          <span id="tour-status" style="font-size:11.5px;color:#6e675e;align-self:center;text-align:center;">待機中</span>
+        </div>
+      </div>
+
+      <div class="panel-section">
+        <h3>日夜光影情境</h3>
+        <div class="btn-grid-3">
+          <button class="btn active" data-time="day" type="button">白天</button>
+          <button class="btn" data-time="dusk" type="button">黃昏</button>
+          <button class="btn" data-time="night" type="button">夜晚</button>
+        </div>
+      </div>
+
+      <div class="panel-section">
+        <h3>物件資訊（含推估標註）</h3>
+        <ul id="feature-list" class="feature-list"></ul>
+      </div>
+    </aside>
+
+    <!-- Hotspot Detail Card -->
+    <div id="info-drawer" class="info-drawer hidden">
+      <img id="drawer-img" src="" alt="" />
+      <div class="info-drawer-body">
+        <div class="info-drawer-head">
+          <strong id="drawer-title" style="font-size:15px;"></strong>
+          <span id="drawer-status" class="tag-status"></span>
+        </div>
+        <p id="drawer-desc" style="font-size:13px;line-height:1.55;color:#555049;margin-bottom:8px;"></p>
+        <button id="btn-close-drawer" class="btn" type="button" style="width:100%;">關閉資訊</button>
+      </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loader-overlay" class="loader-overlay">
+      <div style="font-weight:700;font-size:16px;">正在載入 3D 建築模型...</div>
+      <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
+      <div id="progress-text" style="font-size:12.5px;color:#6e675e;">0%</div>
+    </div>
+  </div>
+
+  <!-- Static Renders Gallery View (also WebGL Fallback) -->
+  <section id="gallery-view" class="gallery-view hidden">
+    <div class="gallery-header">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <button id="btn-back-3d" class="btn" type="button">切換 3D 互動模式</button>
+        <strong id="gallery-title" style="font-size:14px;">A01｜全棟建築擬真外觀圖</strong>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;">
+        <button id="btn-toggle-label-ver" class="btn" type="button">切換無文字乾淨版</button>
+        <button id="btn-zoom-in" class="btn" type="button">放大 +</button>
+        <button id="btn-zoom-out" class="btn" type="button">縮小 -</button>
+        <button id="btn-zoom-reset" class="btn" type="button">100%</button>
+        <a id="btn-download-img" class="btn" href="#" download>下載圖片</a>
+      </div>
+    </div>
+    <div class="gallery-stage">
+      <img id="gallery-main-img" src="" alt="擬真配置圖" />
+    </div>
+    <div id="gallery-thumbs" class="gallery-thumbs"></div>
+  </section>
+
+  <!-- Share Modal -->
+  <div id="share-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <h3 style="font-size:17px;">分享 3D 賞屋展示網頁</h3>
+      <canvas id="qr-canvas" style="margin:0 auto;border:1px solid #e7ddd0;border-radius:10px;"></canvas>
+      <p id="share-url-preview" style="font-size:11.5px;color:#6e675e;word-break:break-all;"></p>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <button id="btn-copy-url" class="btn btn-primary" type="button">複製展示網址</button>
+        <button id="btn-share-line" class="btn" type="button">透過 LINE 分享</button>
+        <button id="btn-native-share" class="btn" type="button">系統原生分享</button>
+        <button id="btn-close-share" class="btn" type="button">關閉</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="disclaimer-bar">
+    本系統為AI輔助3D空間模擬展示模板，非實際丈量、建築施工圖或正式不動產廣告。建物格局、尺寸、建材、設備及使用現況，以現場勘查及正式文件為準。
+  </footer>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

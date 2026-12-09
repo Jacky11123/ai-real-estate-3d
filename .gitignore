@@ -1,0 +1,24 @@
+# Blender backups & large binary source files (kept locally, not uploaded to public GitHub)
+*.blend
+*.blend1
+*.blend2
+blender/renders/
+
+# Sensitive / unlicensed source materials (never upload)
+*.pdf
+*.mp4
+*.mov
+*.avi
+
+# Python / Node / IDE
+__pycache__/
+*.pyc
+.venv/
+venv/
+node_modules/
+_tmp_three/
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*
