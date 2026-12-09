@@ -5,7 +5,7 @@ import { createFloorManager } from './floor-manager.js';
 import { createHotspotManager } from './hotspots.js';
 import { createTourManager } from './tour.js';
 import { createLightingManager } from './lighting.js';
-import { setupUI } from './ui.js';
+import { setupUI } from './ui.js?v=20261209';
 
 async function bootstrap() {
   const resp = await fetch('./properties/farmhouse-001/property.json');
